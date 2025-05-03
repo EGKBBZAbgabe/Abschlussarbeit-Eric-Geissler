@@ -1,0 +1,209 @@
+﻿<Window x:Class="Kanban_App.Views.BoardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:conv="clr-namespace:Kanban_App.Converters"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:vm="clr-namespace:Kanban_App.ViewModels"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="KanbanApp"
+        Height="600" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}">
+
+    <Window.Resources>
+        <conv:DeadlineOrCustomColorConverter x:Key="DeadlineBrushConverter" />
+    </Window.Resources>
+
+    <Window.DataContext>
+        <vm:BoardViewModel/>
+    </Window.DataContext>
+
+    <DockPanel>
+        <!-- Oberer Bereich: Steuerung -->
+        <StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Margin="10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Height="Auto">
+            <ToggleButton x:Name="ThemeToggle"
+                          Content="🌙"
+                          IsChecked="False"
+                          Checked="ThemeToggle_Checked"
+                          Unchecked="ThemeToggle_Unchecked"
+                          Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                          Margin="0,0,10,0"
+                          VerticalAlignment="Center" />
+
+            <TextBox x:Name="NewColumnNameBox"
+                     Width="200"
+                     Margin="5"
+                     Foreground="{DynamicResource MaterialDesignBody}"
+                     materialDesign:HintAssist.Hint="Neue Spalte"
+                     materialDesign:HintAssist.Foreground="{DynamicResource MaterialDesignBody}" />
+
+            <Button Content="Spalte hinzufügen"
+                    Foreground="{DynamicResource MaterialDesignBody}"
+                    Click="AddColumn_Click"
+                    Style="{StaticResource ButtonOutlined}"
+                    Margin="5" />
+            <Button Content="Export als PDF"
+                    Click="ExportPdf_Click"
+                    Style="{StaticResource ButtonOutlined}"
+                    Margin="5"
+                    Foreground="{DynamicResource MaterialDesignBody}" />
+            <Button Content="Export als CSV"
+                    Click="ExportCsv_Click"
+                    Style="{StaticResource ButtonOutlined}"
+                    Margin="5"
+                    Foreground="{DynamicResource MaterialDesignBody}"/>
+            <Button Content="Import CSV"
+                    Click="ImportCsv_Click"
+                    Style="{StaticResource ButtonOutlined}"
+                    Margin="5"
+                    Foreground="{DynamicResource MaterialDesignBody}" />
+            <Button Content="Board leeren"
+                    Click="ClearBoard_Click"
+                    Style="{StaticResource ButtonOutlined}"
+                    Margin="5"
+                    Foreground="{DynamicResource MaterialDesignBody}" />
+
+        </StackPanel>
+
+        <!-- Hauptbereich: Board-Spalten -->
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+            <Grid>
+                <ItemsControl ItemsSource="{Binding Columns}"
+                              HorizontalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="Gray"
+                                    BorderThickness="1"
+                                    Width="300"
+                                    Margin="10"
+                                    Background="{DynamicResource MaterialDesignCardBackground}"
+                                    AllowDrop="True"
+                                    Drop="Column_Drop">
+                                <StackPanel>
+                                    <!-- Spaltenkopf -->
+                                    <Grid Margin="5">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource MaterialDesignBody}"
+                                                   VerticalAlignment="Top"
+                                                   Grid.Column="0"
+                                                   Margin="0,0,5,0"
+                                                   MouseLeftButtonDown="ColumnName_MouseLeftButtonDown"
+                                                   Cursor="IBeam"/> 
+
+                                        <Button Width="26"
+                                                Height="26"
+                                                Background="Transparent"
+                                                BorderBrush="Gray"
+                                                BorderThickness="0"
+                                                ToolTip="Spalte löschen"
+                                                Click="DeleteColumn_Click"
+                                                Tag="{Binding}"
+                                                VerticalAlignment="Top"
+                                                HorizontalAlignment="Right"
+                                                Grid.Column="1"
+                                                Margin="0"
+                                                Padding="0">
+                                            <TextBlock Text="X"
+                                                       FontSize="14"
+                                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                                       FontWeight="Bold"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+                                        </Button>
+                                    </Grid>
+
+                                    <!-- Task-Liste -->
+                                    <ItemsControl ItemsSource="{Binding Tasks}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Vertical" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="10"
+                                                        Margin="5"
+                                                        CornerRadius="6"
+                                                        BorderBrush="{DynamicResource MaterialDesignDivider}"
+                                                        BorderThickness="1"
+                                                        MouseMove="Task_MouseMove"
+                                                        MouseLeftButtonDown="Task_MouseLeftButtonDown">
+                                                    <Border.Background>
+                                                        <MultiBinding Converter="{StaticResource DeadlineBrushConverter}">
+                                                            <Binding Path="Deadline"/>
+                                                            <Binding Path="CustomColor"/>
+                                                        </MultiBinding>
+                                                    </Border.Background>
+
+                                                    <StackPanel>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                            <Button Width="26"
+                                                                    Height="26"
+                                                                    Background="Transparent"
+                                                                    BorderThickness="0"
+                                                                    ToolTip="Task löschen"
+                                                                    Click="DeleteTask_Click"
+                                                                    Tag="{Binding}"
+                                                                    Margin="0,0,0,5"
+                                                                    Padding="0">
+                                                                <TextBlock Text="X"
+                                                                           FontSize="14"
+                                                                           FontWeight="Bold"
+                                                                           Foreground="{DynamicResource MaterialDesignBody}"
+                                                                           HorizontalAlignment="Center"
+                                                                           VerticalAlignment="Center"/>
+                                                            </Button>
+                                                        </StackPanel>
+
+                                                        <TextBlock Text="{Binding Title}"
+                                                                   FontWeight="Bold"
+                                                                   Foreground="{DynamicResource MaterialDesignBody}" />
+                                                        <TextBlock FontSize="12" Foreground="{DynamicResource MaterialDesignBody}">
+                                                                   <Run Text="Priorität: " />
+                                                                   <Run Text="{Binding Priority}" />   
+                                                        </TextBlock>
+
+                                                        <TextBlock Text="{Binding Deadline, StringFormat='dd.MM.yyyy'}"
+                                                                   FontSize="10"
+                                                                   Foreground="{DynamicResource MaterialDesignBody}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <!-- Task hinzufügen Button -->
+                                    <Button Content="Task hinzufügen"
+                                            Foreground="{DynamicResource MaterialDesignBody}"
+                                            Click="AddTask_Click"
+                                            Tag="{Binding}"
+                                            Style="{StaticResource ButtonOutlined}"
+                                            Margin="10,5"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,55 @@
+﻿<Window x:Class="Kanban_App.Views.RegisterView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Registrieren"
+        Height="350" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.Resources>
+            <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignFloatingHintTextBox}" />
+            <Style TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
+        </Grid.Resources>
+
+        <TextBox Grid.Row="0"
+                 x:Name="UsernameBox"
+                 materialDesign:HintAssist.Hint="Benutzername"
+                 Margin="0,0,0,20" />
+
+        <PasswordBox Grid.Row="1"
+                     x:Name="PasswordBox"
+                     materialDesign:HintAssist.Hint="Passwort"
+                     Margin="0,0,0,20" />
+
+        <PasswordBox Grid.Row="2"
+                     x:Name="RepeatBox"
+                     materialDesign:HintAssist.Hint="Passwort wiederholen"
+                     Margin="0,0,0,20" />
+
+        <Button Grid.Row="3"
+                Content="Registrieren"
+                Click="Register_Click"
+                Style="{StaticResource ButtonOutlined}"
+                Height="36"
+                Margin="0,10,0,0"/>
+
+        <Button Grid.Row="4"
+                Content="Abbrechen"
+                Click="Close"
+                Style="{StaticResource ButtonOutlined}"
+                Height="30"/>
+    </Grid>
+</Window>
