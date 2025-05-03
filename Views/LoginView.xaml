@@ -3,49 +3,62 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:vm="clr-namespace:Kanban_App.ViewModels"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:vm="clr-namespace:Kanban_App.ViewModels"
         mc:Ignorable="d"
-        Title="Login" Height="300" Width="400"
+        Title="Kanban App - Login"
+        Height="350" Width="400"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource MaterialDesignPaper}">
+
     <Window.DataContext>
         <vm:LoginViewModel />
     </Window.DataContext>
-    <Grid Margin="30">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <Grid.Resources>
-            <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignFloatingHintTextBox}" />
-            <Style TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
-        </Grid.Resources>
 
-        <TextBox Grid.Row="0"
-                 materialDesign:HintAssist.Hint="Benutzername"
-                 Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
-                 Margin="0,0,0,20"
-                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
+    <StackPanel Margin="30">
+        <!-- App-Titel -->
+        <TextBlock Text="Kanban App"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="{DynamicResource MaterialDesignBody}"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
 
-        <PasswordBox Grid.Row="1"
-                     x:Name="PasswordBox"
-                     materialDesign:HintAssist.Hint="Passwort"
-                     Margin="0,0,0,20"
-                     Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <Button Grid.Row="2"
-        Content="Login"
-        Click="LoginButton_Click"
-        Style="{StaticResource ButtonOutlined}"
-        Margin="0,0,0,10"
-        Height="35" />
+            <Grid.Resources>
+                <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignFloatingHintTextBox}" />
+                <Style TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
+            </Grid.Resources>
 
-        <Button Grid.Row="3"
-        Content="Registrieren"
-        Click="OpenRegister_Click"
-        Style="{StaticResource ButtonOutlined}"
-        Height="30" Cursor="" />
-    </Grid>
+            <TextBox Grid.Row="0"
+                     materialDesign:HintAssist.Hint="Benutzername"
+                     Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,0,0,20" />
+
+            <PasswordBox Grid.Row="1"
+                         x:Name="PasswordBox"
+                         materialDesign:HintAssist.Hint="Passwort"
+                         Margin="0,0,0,20" />
+
+            <Button Grid.Row="2"
+                    Content="Login"
+                    Click="LoginButton_Click"
+                    Style="{StaticResource ButtonOutlined}"
+                    Margin="0,0,0,10"
+                    Height="35" />
+
+            <Button Grid.Row="3"
+                    Content="Registrieren"
+                    Click="OpenRegister_Click"
+                    Style="{StaticResource ButtonOutlined}"
+                    Height="30" />
+        </Grid>
+    </StackPanel>
 </Window>
