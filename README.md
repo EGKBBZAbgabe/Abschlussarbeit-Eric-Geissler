@@ -28,8 +28,6 @@ dotnet run --project "Kanban App/Kanban App.csproj"
 
 > Hinweis: Bitte `bin/`, `obj/` und `.vs/` nicht committen (siehe `.gitignore`).
 
-## Screenshots
-*(Hier 1–3 Screenshots oder ein kurzes GIF einfügen.)*
 
 ## Architektur
 - **Views**: XAML-Views
