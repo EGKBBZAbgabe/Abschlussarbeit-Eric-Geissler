@@ -11,23 +11,12 @@ Eine WPF/.NET-Kanban-Anwendung als Abschlussprojekt. Ziel: Aufgaben (Tickets) er
 - Saubere MVVM-Architektur (View, ViewModel, Models, Services)
 
 ## Tech-Stack
-- **.NET** (z. B. .NET 6/7/8)
+- **.NET** (.NET 9)
 - **WPF** mit **XAML**
-- MVVM (z. B. CommunityToolkit.Mvvm)
-- Tests (xUnit/NUnit) – optional
+- MVVM 
 
 ## Setup & Run
 Voraussetzung: **.NET SDK** installiert.
-
-```bash
-# Aus dem Repo-Root (oder SLN-Ordner)
-dotnet restore
-dotnet build
-dotnet run --project "Kanban App/Kanban App.csproj"
-```
-
-> Hinweis: Bitte `bin/`, `obj/` und `.vs/` nicht committen (siehe `.gitignore`).
-
 
 ## Architektur
 - **Views**: XAML-Views
